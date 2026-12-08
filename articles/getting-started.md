@@ -170,8 +170,6 @@ Fit the variant-set model on the variant-set toy data:
 ``` r
 
 res_vs <- mirage_vs(vs_toy, n1 = 4315, n2 = 4315)
-#> Warning: Input has 3 columns. Assuming columns are "No.case", "No.contr", "category" and
-#> generating "ID".
 #> ℹ Computing variant-level Bayes factors
 #> ℹ Running EM algorithm over 213 variants
 #> ✔ EM converged in 47 iterations
@@ -191,13 +189,13 @@ print(res_vs)
 ## Fixed eta
 
 If you have external annotation data with risk proportions you trust,
-set `estimate.eta = FALSE` and pass them with `fixed_eta`:
+set `estimate.eta = FALSE` and pass them with `fixed.eta`:
 
 ``` r
 
 res_fixed <- mirage(toy, n1 = 4315, n2 = 4315,
                     estimate.eta = FALSE,
-                    fixed_eta = c(0.60, 0.31, 0.16, 0.40, 0.20))
+                    fixed.eta = c(0.60, 0.31, 0.16, 0.40, 0.20))
 #> ℹ Computing variant-level Bayes factors
 #> ℹ Running EM algorithm over 282 genes
 #> ✔ EM converged in 66 iterations

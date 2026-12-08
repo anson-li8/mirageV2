@@ -5,7 +5,15 @@ Construct a mirage_vs_result object
 ## Usage
 
 ``` r
-new_mirage_vs_result(eta_est, full_info, post_prob, original_categories, call)
+new_mirage_vs_result(
+  eta_est,
+  full_info,
+  post_prob,
+  original_categories,
+  converged,
+  n_iter,
+  call
+)
 ```
 
 ## Arguments
@@ -25,6 +33,14 @@ new_mirage_vs_result(eta_est, full_info, post_prob, original_categories, call)
 - original_categories:
 
   The original category labels.
+
+- converged:
+
+  Logical. Whether EM converged.
+
+- n_iter:
+
+  Number of EM iterations used.
 
 - call:
 

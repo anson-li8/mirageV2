@@ -51,7 +51,7 @@
 <span>  delta.init <span class="op">=</span> <span class="fl">0.1</span>,</span>
 <span>  estimate.delta <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  estimate.eta <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  fixed_eta <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  fixed.eta <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  max.iter <span class="op">=</span> <span class="fl">10000L</span>,</span>
 <span>  tol <span class="op">=</span> <span class="fl">1e-05</span>,</span>
 <span>  verbose <span class="op">=</span> <span class="cn">TRUE</span></span>
@@ -63,8 +63,12 @@
 
 
 <dl><dt id="arg-data">data<a class="anchor" aria-label="anchor" href="#arg-data"></a></dt>
-<dd><p>Data frame with columns: ID, Gene, No.case, No.contr, category.
-A 4-column input (without ID) is accepted with a warning.</p></dd>
+<dd><p>Data frame with columns Gene, No.case, No.contr and category,
+plus an optional ID column (rows are numbered when it is missing).
+<code>group.index</code> is accepted in place of <code>category</code>, and counts must be whole
+numbers. Categories are ordered by their sorted labels (level order for a
+factor), and vectors given to <code>gamma</code>, <code>sigma</code> and <code>fixed.eta</code> follow that
+order.</p></dd>
 
 
 <dt id="arg-n-">n1<a class="anchor" aria-label="anchor" href="#arg-n-"></a></dt>
@@ -85,11 +89,13 @@ The Gamma prior has shape gamma * sigma and scale 1 / sigma.</p></dd>
 
 
 <dt id="arg-eta-init">eta.init<a class="anchor" aria-label="anchor" href="#arg-eta-init"></a></dt>
-<dd><p>Initial value for proportion of risk variants.</p></dd>
+<dd><p>Initial value for proportion of risk variants, strictly
+between 0 and 1.</p></dd>
 
 
 <dt id="arg-delta-init">delta.init<a class="anchor" aria-label="anchor" href="#arg-delta-init"></a></dt>
-<dd><p>Initial value for proportion of risk genes.</p></dd>
+<dd><p>Initial value for proportion of risk genes, strictly
+between 0 and 1. It is the fixed value when <code>estimate.delta = FALSE</code>.</p></dd>
 
 
 <dt id="arg-estimate-delta">estimate.delta<a class="anchor" aria-label="anchor" href="#arg-estimate-delta"></a></dt>
@@ -100,9 +106,9 @@ The Gamma prior has shape gamma * sigma and scale 1 / sigma.</p></dd>
 <dd><p>Logical. Whether to estimate eta.</p></dd>
 
 
-<dt id="arg-fixed-eta">fixed_eta<a class="anchor" aria-label="anchor" href="#arg-fixed-eta"></a></dt>
-<dd><p>Numeric vector of fixed eta values (required when
-estimate.eta = FALSE). Must have length K.</p></dd>
+<dt id="arg-fixed-eta">fixed.eta<a class="anchor" aria-label="anchor" href="#arg-fixed-eta"></a></dt>
+<dd><p>Numeric vector of fixed eta values, one per category
+(required when <code>estimate.eta = FALSE</code>).</p></dd>
 
 
 <dt id="arg-max-iter">max.iter<a class="anchor" aria-label="anchor" href="#arg-max-iter"></a></dt>
@@ -110,7 +116,8 @@ estimate.eta = FALSE). Must have length K.</p></dd>
 
 
 <dt id="arg-tol">tol<a class="anchor" aria-label="anchor" href="#arg-tol"></a></dt>
-<dd><p>Convergence tolerance.</p></dd>
+<dd><p>Convergence tolerance. EM stops when the summed absolute change
+in eta (and delta, when estimated) between iterations falls below <code>tol</code>.</p></dd>
 
 
 <dt id="arg-verbose">verbose<a class="anchor" aria-label="anchor" href="#arg-verbose"></a></dt>
@@ -119,7 +126,43 @@ estimate.eta = FALSE). Must have length K.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>An object of class <code>mirage_result</code>.</p>
+    <p>An object of class <code>mirage_result</code>, a list with:</p><dl><dt>delta.est</dt>
+<dd><p>Data frame with the estimated proportion of risk genes
+(<code>delta.est</code>) and its p-value (<code>delta.pvalue</code>).</p></dd>
+
+<dt>eta.est</dt>
+<dd><p>Data frame with one row per category: the estimated
+proportion of risk variants (<code>eta.est</code>) and its p-value (<code>eta.pvalue</code>).</p></dd>
+
+<dt>BF.PP.gene</dt>
+<dd><p>Data frame with each gene's Bayes factor (<code>BF</code>) and
+posterior probability of being a risk gene (<code>post.prob</code>).</p></dd>
+
+<dt>BF.all</dt>
+<dd><p>List with one data frame per gene, holding the variant
+counts and Bayes factors (<code>var.BF</code>, <code>log_var.BF</code>).</p></dd>
+
+<dt>converged</dt>
+<dd><p>Whether EM converged.</p></dd>
+
+<dt>n.iter</dt>
+<dd><p>Number of EM iterations used.</p></dd>
+
+<dt>original_categories</dt>
+<dd><p>Category labels, in the order used above.</p></dd>
+
+<dt>call</dt>
+<dd><p>The matched call.</p></dd>
+
+
+</dl></div>
+    <div class="section level2">
+    <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
+    <p>P-values come from likelihood ratio tests, as in the original 'mirage'.
+<code>delta.pvalue</code> tests delta = 0 with 1 + K degrees of freedom (1 when eta is
+fixed), and each <code>eta.pvalue</code> tests eta = 0 for one category with 1 degree of
+freedom. A p-value is <code>NA</code> when its parameter was fixed instead of estimated.
+A warning is given if EM does not converge within <code>max.iter</code> iterations.</p>
     </div>
 
     <div class="section level2">

@@ -14,7 +14,7 @@ mirage_vs(
   sigma = 2,
   eta.init = 0.1,
   estimate.eta = TRUE,
-  fixed_eta = NULL,
+  fixed.eta = NULL,
   max.iter = 10000L,
   tol = 1e-05,
   verbose = TRUE
@@ -25,8 +25,11 @@ mirage_vs(
 
 - data:
 
-  Data frame with columns: ID, No.case, No.contr, category. A 3-column
-  input (without ID) is accepted with a warning.
+  Data frame with columns No.case, No.contr and category, plus an
+  optional ID column (rows are numbered when it is missing).
+  `group.index` is accepted in place of `category`, and counts must be
+  whole numbers. Categories are ordered as in
+  [`mirage()`](https://anson-li8.github.io/mirageV2/reference/mirage.md).
 
 - n1:
 
@@ -47,16 +50,17 @@ mirage_vs(
 
 - eta.init:
 
-  Initial value for proportion of risk variants.
+  Initial value for proportion of risk variants, strictly between 0 and
+  1.
 
 - estimate.eta:
 
   Logical. Whether to estimate eta.
 
-- fixed_eta:
+- fixed.eta:
 
-  Numeric vector of fixed eta values (required when estimate.eta =
-  FALSE). Must have length K.
+  Numeric vector of fixed eta values, one per category (required when
+  `estimate.eta = FALSE`).
 
 - max.iter:
 
@@ -64,7 +68,8 @@ mirage_vs(
 
 - tol:
 
-  Convergence tolerance.
+  Convergence tolerance. EM stops when the summed absolute change in eta
+  (and delta, when estimated) between iterations falls below `tol`.
 
 - verbose:
 
@@ -72,7 +77,45 @@ mirage_vs(
 
 ## Value
 
-An object of class `mirage_vs_result`.
+An object of class `mirage_vs_result`, a list with:
+
+- eta.est:
+
+  Data frame with one row per category: the estimated proportion of risk
+  variants (`eta.est`) and its p-value (`eta.pvalue`).
+
+- full.info:
+
+  Data frame with the variant counts, categories and Bayes factors
+  (`var.BF`, `log_var.BF`).
+
+- post.prob:
+
+  Data frame with each variant's Bayes factor (`BF`) and posterior
+  probability of being a risk variant (`post.prob`).
+
+- converged:
+
+  Whether EM converged.
+
+- n.iter:
+
+  Number of EM iterations used.
+
+- original_categories:
+
+  Category labels, in the order used above.
+
+- call:
+
+  The matched call.
+
+## Details
+
+Each `eta.pvalue` is a likelihood ratio test of eta = 0 for one
+category, with 1 degree of freedom. The p-values are `NA` when
+`estimate.eta = FALSE`. A warning is given if EM does not converge
+within `max.iter` iterations.
 
 ## Examples
 

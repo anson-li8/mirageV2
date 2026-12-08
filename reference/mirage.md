@@ -15,7 +15,7 @@ mirage(
   delta.init = 0.1,
   estimate.delta = TRUE,
   estimate.eta = TRUE,
-  fixed_eta = NULL,
+  fixed.eta = NULL,
   max.iter = 10000L,
   tol = 1e-05,
   verbose = TRUE
@@ -26,8 +26,12 @@ mirage(
 
 - data:
 
-  Data frame with columns: ID, Gene, No.case, No.contr, category. A
-  4-column input (without ID) is accepted with a warning.
+  Data frame with columns Gene, No.case, No.contr and category, plus an
+  optional ID column (rows are numbered when it is missing).
+  `group.index` is accepted in place of `category`, and counts must be
+  whole numbers. Categories are ordered by their sorted labels (level
+  order for a factor), and vectors given to `gamma`, `sigma` and
+  `fixed.eta` follow that order.
 
 - n1:
 
@@ -48,11 +52,13 @@ mirage(
 
 - eta.init:
 
-  Initial value for proportion of risk variants.
+  Initial value for proportion of risk variants, strictly between 0 and
+  1.
 
 - delta.init:
 
-  Initial value for proportion of risk genes.
+  Initial value for proportion of risk genes, strictly between 0 and 1.
+  It is the fixed value when `estimate.delta = FALSE`.
 
 - estimate.delta:
 
@@ -62,10 +68,10 @@ mirage(
 
   Logical. Whether to estimate eta.
 
-- fixed_eta:
+- fixed.eta:
 
-  Numeric vector of fixed eta values (required when estimate.eta =
-  FALSE). Must have length K.
+  Numeric vector of fixed eta values, one per category (required when
+  `estimate.eta = FALSE`).
 
 - max.iter:
 
@@ -73,7 +79,8 @@ mirage(
 
 - tol:
 
-  Convergence tolerance.
+  Convergence tolerance. EM stops when the summed absolute change in eta
+  (and delta, when estimated) between iterations falls below `tol`.
 
 - verbose:
 
@@ -81,7 +88,52 @@ mirage(
 
 ## Value
 
-An object of class `mirage_result`.
+An object of class `mirage_result`, a list with:
+
+- delta.est:
+
+  Data frame with the estimated proportion of risk genes (`delta.est`)
+  and its p-value (`delta.pvalue`).
+
+- eta.est:
+
+  Data frame with one row per category: the estimated proportion of risk
+  variants (`eta.est`) and its p-value (`eta.pvalue`).
+
+- BF.PP.gene:
+
+  Data frame with each gene's Bayes factor (`BF`) and posterior
+  probability of being a risk gene (`post.prob`).
+
+- BF.all:
+
+  List with one data frame per gene, holding the variant counts and
+  Bayes factors (`var.BF`, `log_var.BF`).
+
+- converged:
+
+  Whether EM converged.
+
+- n.iter:
+
+  Number of EM iterations used.
+
+- original_categories:
+
+  Category labels, in the order used above.
+
+- call:
+
+  The matched call.
+
+## Details
+
+P-values come from likelihood ratio tests, as in the original 'mirage'.
+`delta.pvalue` tests delta = 0 with 1 + K degrees of freedom (1 when eta
+is fixed), and each `eta.pvalue` tests eta = 0 for one category with 1
+degree of freedom. A p-value is `NA` when its parameter was fixed
+instead of estimated. A warning is given if EM does not converge within
+`max.iter` iterations.
 
 ## Examples
 

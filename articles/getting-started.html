@@ -245,8 +245,6 @@ frame:</p>
 <p>Fit the variant-set model on the variant-set toy data:</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res_vs</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mirage_vs.html">mirage_vs</a></span><span class="op">(</span><span class="va">vs_toy</span>, n1 <span class="op">=</span> <span class="fl">4315</span>, n2 <span class="op">=</span> <span class="fl">4315</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Warning: Input has 3 columns. Assuming columns are <span style="color: #0000BB;">"No.case"</span>, <span style="color: #0000BB;">"No.contr"</span>, <span style="color: #0000BB;">"category"</span> and</span></span>
-<span><span class="co">#&gt; generating <span style="color: #0000BB;">"ID"</span>.</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Computing variant-level Bayes factors</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Running EM algorithm over 213 variants</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> EM converged in 47 iterations</span></span>
@@ -267,11 +265,11 @@ frame:</p>
 </h2>
 <p>If you have external annotation data with risk proportions you trust,
 set <code>estimate.eta = FALSE</code> and pass them with
-<code>fixed_eta</code>:</p>
+<code>fixed.eta</code>:</p>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">res_fixed</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mirage.html">mirage</a></span><span class="op">(</span><span class="va">toy</span>, n1 <span class="op">=</span> <span class="fl">4315</span>, n2 <span class="op">=</span> <span class="fl">4315</span>,</span>
 <span>                    estimate.eta <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>                    fixed_eta <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.60</span>, <span class="fl">0.31</span>, <span class="fl">0.16</span>, <span class="fl">0.40</span>, <span class="fl">0.20</span><span class="op">)</span><span class="op">)</span></span>
+<span>                    fixed.eta <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.60</span>, <span class="fl">0.31</span>, <span class="fl">0.16</span>, <span class="fl">0.40</span>, <span class="fl">0.20</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Computing variant-level Bayes factors</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Running EM algorithm over 282 genes</span></span>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> EM converged in 66 iterations</span></span>

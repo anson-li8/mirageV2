@@ -11,6 +11,8 @@ new_mirage_result(
   bf_pp_gene,
   bf_all,
   original_categories,
+  converged,
+  n_iter,
   call
 )
 ```
@@ -36,6 +38,14 @@ new_mirage_result(
 - original_categories:
 
   The original category labels before internal re-indexing.
+
+- converged:
+
+  Logical. Whether EM converged.
+
+- n_iter:
+
+  Number of EM iterations used.
 
 - call:
 
