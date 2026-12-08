@@ -135,6 +135,6 @@ mirage_vs(toy, n1 = 500, n2 = 500, verbose = FALSE)
 #> ── Category-specific risk proportions (eta) ──
 #> 
 #>  category      eta.est eta.pvalue
-#>         1 0.0001999959  1.0000000
+#>         1 0.0001999947  1.0000000
 #>         2 1.0000000000  0.1323021
 ```

@@ -152,7 +152,7 @@ mirage(toy, n1 = 500, n2 = 500, verbose = FALSE)
 #> Number of variant categories: 2
 #> Estimated proportion of risk genes (delta): 1
 #>  category      eta.est eta.pvalue
-#>         1 0.0001946449  1.0000000
+#>         1 0.0001946437  1.0000000
 #>         2 1.0000000000  0.1323021
 #> 
 #> ── Top 5 Genes by Posterior Probability ──
