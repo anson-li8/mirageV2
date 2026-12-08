@@ -3,7 +3,7 @@
 ## mirageV2 0.1.0
 
 - First release of a rewrite of the MIRAGE rare-variant association
-  tests (Han et al., 2025).
+  tests (Han et al., 2026).
 - [`mirage()`](https://anson-li8.github.io/mirageV2/reference/mirage.md)
   fits the gene-level mixture model.
   [`mirage_vs()`](https://anson-li8.github.io/mirageV2/reference/mirage_vs.md)

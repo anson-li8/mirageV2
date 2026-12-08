@@ -27,5 +27,4 @@ doi:10.1016/j.ajhg.2025.11.013
       number = {1},
       pages = {168-183},
       doi = {10.1016/j.ajhg.2025.11.013},
-      url = {https://pubmed.ncbi.nlm.nih.gov/41421362/},
     }

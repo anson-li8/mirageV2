@@ -16,7 +16,7 @@ log_mixture_bf(log_bf, eta)
 
 - eta:
 
-  Numeric scalar or vector in \\\\\\\[0, 1\]\\.
+  Numeric scalar or vector with values between 0 and 1.
 
 ## Value
 
