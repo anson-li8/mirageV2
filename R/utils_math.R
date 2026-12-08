@@ -43,7 +43,7 @@ log_sum_exp_vec <- function(v) {
 #' Stable log of (1 - eta) + eta * exp(log_bf)
 #'
 #' @param log_bf Numeric vector of log Bayes factors.
-#' @param eta Numeric scalar or vector in \eqn{}\eqn{[0, 1]}.
+#' @param eta Numeric scalar or vector with values between 0 and 1.
 #' @return Numeric vector of log((1-eta) + eta * exp(log_bf)).
 #' @keywords internal
 log_mixture_bf <- function(log_bf, eta) {

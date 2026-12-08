@@ -23,7 +23,6 @@ bibentry(
   number   = "1",
   pages    = "168-183",
   doi      = "10.1016/j.ajhg.2025.11.013",
-  url      = "https://pubmed.ncbi.nlm.nih.gov/41421362/",
   textVersion = paste(
     "Han S, Sun X, Sloofman L, Satterstrom FK, Xu X, Liang L, Knoblauch N,",
     "Sheng W, Zhao S, Nguyen TH, Wang G, Buxbaum J, He X, Autism Sequencing Consortium (2026).",

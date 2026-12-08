@@ -9,7 +9,7 @@ log_mixture_bf(log_bf, eta)
 \arguments{
 \item{log_bf}{Numeric vector of log Bayes factors.}
 
-\item{eta}{Numeric scalar or vector in \eqn{}\eqn{[0, 1]}.}
+\item{eta}{Numeric scalar or vector with values between 0 and 1.}
 }
 \value{
 Numeric vector of log((1-eta) + eta * exp(log_bf)).

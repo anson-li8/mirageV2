@@ -6,13 +6,13 @@
 \alias{mirageV2-package}
 \title{mirageV2: Mixture Model Based Rare Variant Analysis on Genes}
 \description{
-Gene-level and variant-set rare-variant association tests using the MIRAGE mixture model (Han et al. (2025), \url{https://pubmed.ncbi.nlm.nih.gov/41421362}). Bayes factors are integrated in C++ and the EM fit is done in log-space. A high-performance rewrite of the GitHub package 'mirage', with input checks and S3 methods for printing, summarizing, and tidying results. Bundled toy datasets are derived from the BSD-3-Clause licensed 'mirage' package; see inst/COPYRIGHTS for the original license text.
+Gene-level and variant-set rare-variant association tests using the MIRAGE mixture model (Han et al. (2026) \doi{10.1016/j.ajhg.2025.11.013}). Bayes factors are integrated in C++ and the expectation-maximization (EM) fit is done in log-space. A high-performance rewrite of the GitHub package 'mirage', with input checks and S3 methods for printing, summarizing, and tidying results. Bundled toy datasets are derived from the BSD-3-Clause licensed 'mirage' package; see inst/COPYRIGHTS for the original license text.
 }
 \seealso{
 Useful links:
 \itemize{
   \item \url{https://github.com/anson-li8/mirageV2}
-  \item \url{https://anson-li8.github.io/mirageV2}
+  \item \url{https://anson-li8.github.io/mirageV2/}
   \item Report bugs at \url{https://github.com/anson-li8/mirageV2/issues}
 }
 
