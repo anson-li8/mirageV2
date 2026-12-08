@@ -54,6 +54,15 @@ new_mirage_vs_result <- function(eta_est, full_info, post_prob,
   )
 }
 
+# Line saying whether EM converged, shown by the print and summary methods
+convergence_text <- function(x) {
+  if (x$converged) {
+    paste("EM converged in", x$n.iter, "iterations.")
+  } else {
+    paste("EM did not converge after", x$n.iter, "iterations.")
+  }
+}
+
 #' Print a mirage_result
 #'
 #' @param x A `mirage_result` object.
@@ -61,15 +70,19 @@ new_mirage_vs_result <- function(eta_est, full_info, post_prob,
 #' @return `x`, invisibly.
 #' @export
 print.mirage_result <- function(x, ...) {
-  cli::cli_h1("MIRAGE Gene-Level Analysis Result")
-  cli::cli_text("Number of genes analyzed: {nrow(x$BF.PP.gene)}")
-  cli::cli_text("Number of variant categories: {length(x$original_categories)}")
-  cli::cli_text("Estimated proportion of risk genes (delta): {round(x$delta.est$delta.est, 4)}")
+  cli::cat_rule("MIRAGE Gene-Level Analysis Result")
+  cli::cat_line("Number of genes analyzed: ", nrow(x$BF.PP.gene))
+  cli::cat_line("Number of variant categories: ", length(x$original_categories))
+  cli::cat_line("Estimated proportion of risk genes (delta): ", round(x$delta.est$delta.est, 4))
+  cli::cat_line(convergence_text(x))
+  cli::cat_line()
+  cli::cat_rule("Category-specific risk proportions (eta)")
   eta_display <- x$eta.est
   eta_display <- cbind(category = rownames(eta_display), eta_display)
   rownames(eta_display) <- NULL
   print(eta_display, row.names = FALSE)
-  cli::cli_h2("Top 5 Genes by Posterior Probability")
+  cli::cat_line()
+  cli::cat_rule("Top 5 Genes by Posterior Probability")
   top_genes <- head(x$BF.PP.gene[order(x$BF.PP.gene$post.prob, decreasing = TRUE), ], 5)
   print(top_genes, row.names = FALSE)
   invisible(x)
@@ -82,10 +95,12 @@ print.mirage_result <- function(x, ...) {
 #' @return `x`, invisibly.
 #' @export
 print.mirage_vs_result <- function(x, ...) {
-  cli::cli_h1("MIRAGE Variant-Set Analysis Result")
-  cli::cli_text("Number of variants analyzed: {nrow(x$full.info)}")
-  cli::cli_text("Number of variant categories: {length(x$original_categories)}")
-  cli::cli_h2("Category-specific risk proportions (eta)")
+  cli::cat_rule("MIRAGE Variant-Set Analysis Result")
+  cli::cat_line("Number of variants analyzed: ", nrow(x$full.info))
+  cli::cat_line("Number of variant categories: ", length(x$original_categories))
+  cli::cat_line(convergence_text(x))
+  cli::cat_line()
+  cli::cat_rule("Category-specific risk proportions (eta)")
   eta_display <- x$eta.est
   eta_display <- cbind(category = rownames(eta_display), eta_display)
   rownames(eta_display) <- NULL

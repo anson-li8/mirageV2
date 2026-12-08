@@ -11,22 +11,6 @@ log_sum_exp <- function(a, b) {
   m + log(exp(a - m) + exp(b - m))
 }
 
-#' Vectorized Log-Sum-Exp for Two Vectors
-#'
-#' Computes log(exp(a) + exp(b)) element-wise for vectors.
-#'
-#' @param a Numeric vector.
-#' @param b Numeric vector (same length as a).
-#' @return Numeric vector of log(exp(a) + exp(b)).
-#' @keywords internal
-log_sum_exp_vec2 <- function(a, b) {
-  m <- pmax(a, b)
-  # Handle -Inf cases: if both are -Inf, result is -Inf
-  result <- m + log(exp(a - m) + exp(b - m))
-  result[is.na(result)] <- -Inf
-  result
-}
-
 #' Log-Sum-Exp for a Vector
 #'
 #' @param v Numeric vector.

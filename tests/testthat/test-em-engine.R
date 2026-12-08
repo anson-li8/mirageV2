@@ -38,7 +38,7 @@ test_that("em_mirage gene-level converges with valid parameters", {
   em <- em_mirage(
     type = "gene", log_var_bf = log_bf, category = dat_validated$category,
     gene_index = gene_index, n_genes = 3L, n_categories = 2L,
-    max_iter = 5000L, tol = 1e-5, verbose = FALSE
+    max_iter = 5000L, tol = 1e-5
   )
 
   expect_true(em$converged)
@@ -58,7 +58,7 @@ test_that("em_mirage vs-level converges with valid parameters", {
 
   em <- em_mirage(
     type = "vs", log_var_bf = log_bf, category = dat_validated$category,
-    n_categories = 2L, max_iter = 5000L, tol = 1e-5, verbose = FALSE
+    n_categories = 2L, max_iter = 5000L, tol = 1e-5
   )
 
   expect_true(em$converged)
@@ -76,7 +76,7 @@ test_that("em_mirage respects fixed eta when estimate_eta=FALSE", {
   em <- em_mirage(
     type = "vs", log_var_bf = log_bf, category = dat_validated$category,
     n_categories = 2L, estimate_eta = FALSE, fixed_eta = fixed_eta,
-    max_iter = 100L, verbose = FALSE
+    max_iter = 100L
   )
 
   expect_equal(em$eta.est, fixed_eta)

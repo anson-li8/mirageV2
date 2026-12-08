@@ -89,6 +89,11 @@ validate_mirage_data <- function(data, type = c("gene", "vs")) {
 }
 
 #' Validate MIRAGE EM Algorithm Parameters
+#'
+#' @inheritParams mirage
+#' @param num_categories Number of variant categories (K).
+#' @param type Either "gene" or "vs".
+#' @return `TRUE`, invisibly. An error is raised for any invalid argument.
 #' @keywords internal
 validate_mirage_params <- function(n1, n2, gamma, sigma, eta.init, delta.init,
                                    estimate.delta, estimate.eta, fixed.eta,

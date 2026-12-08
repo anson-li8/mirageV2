@@ -98,7 +98,7 @@ mirage <- function(data, n1, n2, gamma = 3, sigma = 2,
     gene_index = gene_index, n_genes = n_genes, n_categories = n_categories,
     delta_init = delta.init, eta_init = rep_len(eta.init, n_categories),
     estimate_delta = estimate.delta, estimate_eta = estimate.eta,
-    fixed_eta = fixed.eta, max_iter = max.iter, tol = tol, verbose = verbose
+    fixed_eta = fixed.eta, max_iter = max.iter, tol = tol
   )
 
   if (!em$converged) {
@@ -251,7 +251,7 @@ mirage_vs <- function(data, n1, n2, gamma = 3, sigma = 2,
     n_categories = n_categories,
     eta_init = rep_len(eta.init, n_categories),
     estimate_delta = FALSE, estimate_eta = estimate.eta,
-    fixed_eta = fixed.eta, max_iter = max.iter, tol = tol, verbose = verbose
+    fixed_eta = fixed.eta, max_iter = max.iter, tol = tol
   )
 
   if (!em$converged) {

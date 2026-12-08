@@ -12,7 +12,8 @@
 \item{...}{Ignored.}
 }
 \value{
-A data frame of variant-level results.
+A data frame of variant-level results: the columns of \code{full.info}
+and each variant's posterior probability (\code{post.prob}).
 }
 \description{
 Coerce mirage_vs_result to data frame

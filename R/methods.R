@@ -3,15 +3,23 @@
 #' @param object A \code{mirage_result} object.
 #' @param n_top Number of top genes to display. Default 10.
 #' @param ... Ignored.
+#' @return `object`, invisibly.
 #' @export
 summary.mirage_result <- function(object, n_top = 10L, ...) {
-  cli::cli_h1("MIRAGE Gene-Level Summary")
-  cli::cli_text("Genes analyzed: {nrow(object$BF.PP.gene)}")
-  cli::cli_text("Variant categories: {length(object$original_categories)}")
-  cli::cli_text("Delta (prop. risk genes): {round(object$delta.est$delta.est, 4)} (p = {signif(object$delta.est$delta.pvalue, 3)})")
-  cli::cli_h2("Eta estimates (prop. risk variants per category)")
+  delta <- object$delta.est
+  # The p-value is NA when delta was fixed instead of estimated
+  delta_p <- if (is.na(delta$delta.pvalue)) "fixed" else paste("p =", signif(delta$delta.pvalue, 3))
+
+  cli::cat_rule("MIRAGE Gene-Level Summary")
+  cli::cat_line("Genes analyzed: ", nrow(object$BF.PP.gene))
+  cli::cat_line("Variant categories: ", length(object$original_categories))
+  cli::cat_line("Delta (prop. risk genes): ", round(delta$delta.est, 4), " (", delta_p, ")")
+  cli::cat_line(convergence_text(object))
+  cli::cat_line()
+  cli::cat_rule("Eta estimates (prop. risk variants per category)")
   print(object$eta.est)
-  cli::cli_h2("Top {n_top} genes by posterior probability")
+  cli::cat_line()
+  cli::cat_rule(paste("Top", n_top, "genes by posterior probability"))
   top <- head(object$BF.PP.gene[order(object$BF.PP.gene$post.prob, decreasing = TRUE), ], n_top)
   print(top, row.names = FALSE)
   invisible(object)
@@ -22,14 +30,18 @@ summary.mirage_result <- function(object, n_top = 10L, ...) {
 #' @param object A \code{mirage_vs_result} object.
 #' @param n_top Number of top variants to display. Default 10.
 #' @param ... Ignored.
+#' @return `object`, invisibly.
 #' @export
 summary.mirage_vs_result <- function(object, n_top = 10L, ...) {
-  cli::cli_h1("MIRAGE Variant-Set Summary")
-  cli::cli_text("Variants analyzed: {nrow(object$full.info)}")
-  cli::cli_text("Variant categories: {length(object$original_categories)}")
-  cli::cli_h2("Eta estimates")
+  cli::cat_rule("MIRAGE Variant-Set Summary")
+  cli::cat_line("Variants analyzed: ", nrow(object$full.info))
+  cli::cat_line("Variant categories: ", length(object$original_categories))
+  cli::cat_line(convergence_text(object))
+  cli::cat_line()
+  cli::cat_rule("Eta estimates")
   print(object$eta.est)
-  cli::cli_h2("Top {n_top} variants by posterior probability")
+  cli::cat_line()
+  cli::cat_rule(paste("Top", n_top, "variants by posterior probability"))
   top <- head(object$post.prob[order(object$post.prob$post.prob, decreasing = TRUE), ], n_top)
   print(top, row.names = FALSE)
   invisible(object)
@@ -84,8 +96,11 @@ as.data.frame.mirage_result <- function(x, ...) {
 #'
 #' @param x A \code{mirage_vs_result} object.
 #' @param ... Ignored.
-#' @return A data frame of variant-level results.
+#' @return A data frame of variant-level results: the columns of `full.info`
+#'   and each variant's posterior probability (`post.prob`).
 #' @export
 as.data.frame.mirage_vs_result <- function(x, ...) {
-  x$full.info
+  out <- x$full.info
+  out$post.prob <- x$post.prob$post.prob
+  out
 }

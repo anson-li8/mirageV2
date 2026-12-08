@@ -13,6 +13,9 @@
 
 \item{...}{Ignored.}
 }
+\value{
+\code{object}, invisibly.
+}
 \description{
 Summary method for mirage_vs_result
 }

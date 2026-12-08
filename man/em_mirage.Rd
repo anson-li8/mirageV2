@@ -17,8 +17,7 @@ em_mirage(
   estimate_eta = TRUE,
   fixed_eta = NULL,
   max_iter = 10000L,
-  tol = 1e-05,
-  verbose = TRUE
+  tol = 1e-05
 )
 }
 \arguments{
@@ -47,8 +46,6 @@ em_mirage(
 \item{max_iter}{Maximum number of EM iterations.}
 
 \item{tol}{Convergence tolerance.}
-
-\item{verbose}{Logical.}
 }
 \value{
 A list containing EM results.

@@ -20,6 +20,41 @@ validate_mirage_params(
   type = "gene"
 )
 }
+\arguments{
+\item{n1}{Sample size in cases.}
+
+\item{n2}{Sample size in controls.}
+
+\item{gamma}{Prior mean of the relative-risk parameter. Scalar or length-K vector.}
+
+\item{sigma}{Prior rate of the relative-risk parameter. Scalar or length-K vector.
+The Gamma prior has shape gamma * sigma and scale 1 / sigma.}
+
+\item{eta.init}{Initial value for proportion of risk variants, strictly
+between 0 and 1.}
+
+\item{delta.init}{Initial value for proportion of risk genes, strictly
+between 0 and 1. It is the fixed value when \code{estimate.delta = FALSE}.}
+
+\item{estimate.delta}{Logical. Whether to estimate delta.}
+
+\item{estimate.eta}{Logical. Whether to estimate eta.}
+
+\item{fixed.eta}{Numeric vector of fixed eta values, one per category
+(required when \code{estimate.eta = FALSE}).}
+
+\item{max.iter}{Maximum EM iterations.}
+
+\item{tol}{Convergence tolerance. EM stops when the summed absolute change
+in eta (and delta, when estimated) between iterations falls below \code{tol}.}
+
+\item{num_categories}{Number of variant categories (K).}
+
+\item{type}{Either "gene" or "vs".}
+}
+\value{
+\code{TRUE}, invisibly. An error is raised for any invalid argument.
+}
 \description{
 Validate MIRAGE EM Algorithm Parameters
 }

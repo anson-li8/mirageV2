@@ -13,7 +13,6 @@
 #' @param fixed_eta Numeric vector of fixed eta values.
 #' @param max_iter Maximum number of EM iterations.
 #' @param tol Convergence tolerance.
-#' @param verbose Logical.
 #' @return A list containing EM results.
 #' @keywords internal
 em_mirage <- function(type = c("gene", "vs"),
@@ -28,8 +27,7 @@ em_mirage <- function(type = c("gene", "vs"),
                       estimate_eta = TRUE,
                       fixed_eta = NULL,
                       max_iter = 10000L,
-                      tol = 1e-5,
-                      verbose = TRUE) {
+                      tol = 1e-5) {
   type <- match.arg(type)
   max_iter <- as.integer(max_iter)
 
