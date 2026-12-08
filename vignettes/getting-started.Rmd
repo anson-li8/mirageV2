@@ -99,12 +99,12 @@ print(res_vs)
 
 ## Fixed eta
 
-If you have external annotation data with risk proportions you trust, set   `estimate.eta = FALSE` and pass them with `fixed_eta`:
+If you have external annotation data with risk proportions you trust, set `estimate.eta = FALSE` and pass them with `fixed.eta`:
 
 ```{r fixed-eta}
 res_fixed <- mirage(toy, n1 = 4315, n2 = 4315,
                     estimate.eta = FALSE,
-                    fixed_eta = c(0.60, 0.31, 0.16, 0.40, 0.20))
+                    fixed.eta = c(0.60, 0.31, 0.16, 0.40, 0.20))
 head(res_fixed$BF.PP.gene)
 ```
 

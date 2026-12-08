@@ -10,6 +10,8 @@ new_mirage_result(
   bf_pp_gene,
   bf_all,
   original_categories,
+  converged,
+  n_iter,
   call
 )
 }
@@ -23,6 +25,10 @@ new_mirage_result(
 \item{bf_all}{List of variant-level Bayes Factors per gene.}
 
 \item{original_categories}{The original category labels before internal re-indexing.}
+
+\item{converged}{Logical. Whether EM converged.}
+
+\item{n_iter}{Number of EM iterations used.}
 
 \item{call}{The matched call.}
 }

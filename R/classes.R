@@ -5,11 +5,13 @@
 #' @param bf_pp_gene Data frame of gene-level Bayes Factors and Posterior Probabilities.
 #' @param bf_all List of variant-level Bayes Factors per gene.
 #' @param original_categories The original category labels before internal re-indexing.
+#' @param converged Logical. Whether EM converged.
+#' @param n_iter Number of EM iterations used.
 #' @param call The matched call.
 #' @return An object of class `mirage_result`.
 #' @keywords internal
 new_mirage_result <- function(delta_est, eta_est, bf_pp_gene, bf_all,
-                              original_categories, call) {
+                              original_categories, converged, n_iter, call) {
   structure(
     list(
       delta.est = delta_est,
@@ -17,6 +19,8 @@ new_mirage_result <- function(delta_est, eta_est, bf_pp_gene, bf_all,
       BF.PP.gene = bf_pp_gene,
       BF.all = bf_all,
       original_categories = original_categories,
+      converged = converged,
+      n.iter = n_iter,
       call = call
     ),
     class = "mirage_result"
@@ -29,17 +33,21 @@ new_mirage_result <- function(delta_est, eta_est, bf_pp_gene, bf_all,
 #' @param full_info Data frame of variant-level information and Bayes Factors.
 #' @param post_prob Data frame of variant-level Posterior Probabilities.
 #' @param original_categories The original category labels.
+#' @param converged Logical. Whether EM converged.
+#' @param n_iter Number of EM iterations used.
 #' @param call The matched call.
 #' @return An object of class `mirage_vs_result`.
 #' @keywords internal
 new_mirage_vs_result <- function(eta_est, full_info, post_prob,
-                                 original_categories, call) {
+                                 original_categories, converged, n_iter, call) {
   structure(
     list(
       eta.est = eta_est,
       full.info = full_info,
       post.prob = post_prob,
       original_categories = original_categories,
+      converged = converged,
+      n.iter = n_iter,
       call = call
     ),
     class = "mirage_vs_result"

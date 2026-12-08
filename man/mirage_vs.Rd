@@ -12,15 +12,17 @@ mirage_vs(
   sigma = 2,
   eta.init = 0.1,
   estimate.eta = TRUE,
-  fixed_eta = NULL,
+  fixed.eta = NULL,
   max.iter = 10000L,
   tol = 1e-05,
   verbose = TRUE
 )
 }
 \arguments{
-\item{data}{Data frame with columns: ID, No.case, No.contr, category.
-A 3-column input (without ID) is accepted with a warning.}
+\item{data}{Data frame with columns No.case, No.contr and category, plus an
+optional ID column (rows are numbered when it is missing). \code{group.index}
+is accepted in place of \code{category}, and counts must be whole numbers.
+Categories are ordered as in \code{\link[=mirage]{mirage()}}.}
 
 \item{n1}{Sample size in cases.}
 
@@ -31,24 +33,43 @@ A 3-column input (without ID) is accepted with a warning.}
 \item{sigma}{Prior rate of the relative-risk parameter. Scalar or length-K vector.
 The Gamma prior has shape gamma * sigma and scale 1 / sigma.}
 
-\item{eta.init}{Initial value for proportion of risk variants.}
+\item{eta.init}{Initial value for proportion of risk variants, strictly
+between 0 and 1.}
 
 \item{estimate.eta}{Logical. Whether to estimate eta.}
 
-\item{fixed_eta}{Numeric vector of fixed eta values (required when
-estimate.eta = FALSE). Must have length K.}
+\item{fixed.eta}{Numeric vector of fixed eta values, one per category
+(required when \code{estimate.eta = FALSE}).}
 
 \item{max.iter}{Maximum EM iterations.}
 
-\item{tol}{Convergence tolerance.}
+\item{tol}{Convergence tolerance. EM stops when the summed absolute change
+in eta (and delta, when estimated) between iterations falls below \code{tol}.}
 
 \item{verbose}{Logical. Print progress messages.}
 }
 \value{
-An object of class \code{mirage_vs_result}.
+An object of class \code{mirage_vs_result}, a list with:
+\describe{
+\item{eta.est}{Data frame with one row per category: the estimated
+proportion of risk variants (\code{eta.est}) and its p-value (\code{eta.pvalue}).}
+\item{full.info}{Data frame with the variant counts, categories and
+Bayes factors (\code{var.BF}, \code{log_var.BF}).}
+\item{post.prob}{Data frame with each variant's Bayes factor (\code{BF}) and
+posterior probability of being a risk variant (\code{post.prob}).}
+\item{converged}{Whether EM converged.}
+\item{n.iter}{Number of EM iterations used.}
+\item{original_categories}{Category labels, in the order used above.}
+\item{call}{The matched call.}
+}
 }
 \description{
 Variant-level rare variant association test using a Bayesian mixture model.
+}
+\details{
+Each \code{eta.pvalue} is a likelihood ratio test of eta = 0 for one category,
+with 1 degree of freedom. The p-values are \code{NA} when \code{estimate.eta = FALSE}.
+A warning is given if EM does not converge within \code{max.iter} iterations.
 }
 \examples{
 toy <- data.frame(

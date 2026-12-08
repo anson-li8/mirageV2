@@ -13,7 +13,7 @@ validate_mirage_params(
   delta.init,
   estimate.delta,
   estimate.eta,
-  fixed_eta,
+  fixed.eta,
   max.iter,
   tol,
   num_categories,

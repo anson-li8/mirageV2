@@ -4,7 +4,15 @@
 \alias{new_mirage_vs_result}
 \title{Construct a mirage_vs_result object}
 \usage{
-new_mirage_vs_result(eta_est, full_info, post_prob, original_categories, call)
+new_mirage_vs_result(
+  eta_est,
+  full_info,
+  post_prob,
+  original_categories,
+  converged,
+  n_iter,
+  call
+)
 }
 \arguments{
 \item{eta_est}{Data frame of eta estimates.}
@@ -14,6 +22,10 @@ new_mirage_vs_result(eta_est, full_info, post_prob, original_categories, call)
 \item{post_prob}{Data frame of variant-level Posterior Probabilities.}
 
 \item{original_categories}{The original category labels.}
+
+\item{converged}{Logical. Whether EM converged.}
+
+\item{n_iter}{Number of EM iterations used.}
 
 \item{call}{The matched call.}
 }

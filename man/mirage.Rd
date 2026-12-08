@@ -14,15 +14,19 @@ mirage(
   delta.init = 0.1,
   estimate.delta = TRUE,
   estimate.eta = TRUE,
-  fixed_eta = NULL,
+  fixed.eta = NULL,
   max.iter = 10000L,
   tol = 1e-05,
   verbose = TRUE
 )
 }
 \arguments{
-\item{data}{Data frame with columns: ID, Gene, No.case, No.contr, category.
-A 4-column input (without ID) is accepted with a warning.}
+\item{data}{Data frame with columns Gene, No.case, No.contr and category,
+plus an optional ID column (rows are numbered when it is missing).
+\code{group.index} is accepted in place of \code{category}, and counts must be whole
+numbers. Categories are ordered by their sorted labels (level order for a
+factor), and vectors given to \code{gamma}, \code{sigma} and \code{fixed.eta} follow that
+order.}
 
 \item{n1}{Sample size in cases.}
 
@@ -33,28 +37,52 @@ A 4-column input (without ID) is accepted with a warning.}
 \item{sigma}{Prior rate of the relative-risk parameter. Scalar or length-K vector.
 The Gamma prior has shape gamma * sigma and scale 1 / sigma.}
 
-\item{eta.init}{Initial value for proportion of risk variants.}
+\item{eta.init}{Initial value for proportion of risk variants, strictly
+between 0 and 1.}
 
-\item{delta.init}{Initial value for proportion of risk genes.}
+\item{delta.init}{Initial value for proportion of risk genes, strictly
+between 0 and 1. It is the fixed value when \code{estimate.delta = FALSE}.}
 
 \item{estimate.delta}{Logical. Whether to estimate delta.}
 
 \item{estimate.eta}{Logical. Whether to estimate eta.}
 
-\item{fixed_eta}{Numeric vector of fixed eta values (required when
-estimate.eta = FALSE). Must have length K.}
+\item{fixed.eta}{Numeric vector of fixed eta values, one per category
+(required when \code{estimate.eta = FALSE}).}
 
 \item{max.iter}{Maximum EM iterations.}
 
-\item{tol}{Convergence tolerance.}
+\item{tol}{Convergence tolerance. EM stops when the summed absolute change
+in eta (and delta, when estimated) between iterations falls below \code{tol}.}
 
 \item{verbose}{Logical. Print progress messages.}
 }
 \value{
-An object of class \code{mirage_result}.
+An object of class \code{mirage_result}, a list with:
+\describe{
+\item{delta.est}{Data frame with the estimated proportion of risk genes
+(\code{delta.est}) and its p-value (\code{delta.pvalue}).}
+\item{eta.est}{Data frame with one row per category: the estimated
+proportion of risk variants (\code{eta.est}) and its p-value (\code{eta.pvalue}).}
+\item{BF.PP.gene}{Data frame with each gene's Bayes factor (\code{BF}) and
+posterior probability of being a risk gene (\code{post.prob}).}
+\item{BF.all}{List with one data frame per gene, holding the variant
+counts and Bayes factors (\code{var.BF}, \code{log_var.BF}).}
+\item{converged}{Whether EM converged.}
+\item{n.iter}{Number of EM iterations used.}
+\item{original_categories}{Category labels, in the order used above.}
+\item{call}{The matched call.}
+}
 }
 \description{
 Gene-level rare variant association test using a Bayesian mixture model.
+}
+\details{
+P-values come from likelihood ratio tests, as in the original 'mirage'.
+\code{delta.pvalue} tests delta = 0 with 1 + K degrees of freedom (1 when eta is
+fixed), and each \code{eta.pvalue} tests eta = 0 for one category with 1 degree of
+freedom. A p-value is \code{NA} when its parameter was fixed instead of estimated.
+A warning is given if EM does not converge within \code{max.iter} iterations.
 }
 \examples{
 toy <- data.frame(
