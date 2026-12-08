@@ -60,6 +60,10 @@ List em_mirage_cpp(IntegerVector category,      // 0-indexed category per varian
   std::vector<double> gene_log_bf(n_genes);
   std::vector<double> EUi(n_genes);
   std::vector<double> UiZij(n_variants);
+  std::vector<double> P(n_variants);  // P(Z_ij = 1 | U_i = 1)
+  std::vector<double> log_eta(n_categories);
+  std::vector<double> log_1m_eta(n_categories);
+  std::vector<double> numerator(n_categories);
 
   // History
   NumericMatrix eta_history(max_iter, n_categories);
@@ -73,14 +77,27 @@ List em_mirage_cpp(IntegerVector category,      // 0-indexed category per varian
   int final_iter = 1;
 
   for (int iter = 1; iter < max_iter; ++iter) {
+    Rcpp::checkUserInterrupt();  // lets long fits be stopped from R
+
     std::vector<double> eta_prev = eta;
     double delta_prev = delta;
 
-    // Gene-level log BFs
+    // The logs of eta change once per iteration, so compute them per category
+    for (int g = 0; g < n_categories; ++g) {
+      log_eta[g] = std::log(eta_prev[g]);
+      log_1m_eta[g] = std::log1p(-eta_prev[g]);
+    }
+
+    // Gene-level log BFs. Each variant's log((1-eta) + eta*BF) term also gives
+    // its P(Z_ij = 1 | U_i = 1), which the E-step reuses.
     for (int i = 0; i < n_genes; ++i) {
       double lb = 0.0;
       for (int j : gene_variants[i]) {
-        lb += log_mixture(log_var_bf[j], eta_prev[category[j]]);
+        int g = category[j];
+        double a = log_eta[g] + log_var_bf[j];
+        double log_mix = log_sum_exp(a, log_1m_eta[g]);
+        lb += log_mix;
+        P[j] = std::exp(a - log_mix);
       }
       gene_log_bf[i] = lb;
     }
@@ -96,14 +113,7 @@ List em_mirage_cpp(IntegerVector category,      // 0-indexed category per varian
 
     // E-step: UiZij
     for (int j = 0; j < n_variants; ++j) {
-      int g = category[j];
-      int i = gene_index[j];
-      double log_eta = std::log(eta_prev[g]);
-      double log_1m_eta = std::log1p(-eta_prev[g]);
-      double a = log_eta + log_var_bf[j];
-      double b = log_1m_eta;
-      double log_P_j = a - log_sum_exp(a, b);
-      UiZij[j] = EUi[i] * std::exp(log_P_j);
+      UiZij[j] = EUi[gene_index[j]] * P[j];
     }
 
     // M-step: delta
@@ -115,21 +125,19 @@ List em_mirage_cpp(IntegerVector category,      // 0-indexed category per varian
       delta = std::min(delta, 1.0 - 1e-15);
     }
 
-    // M-step: eta
+    // M-step: eta (numerators summed in one pass over the variants)
     if (estimate_eta) {
+      std::fill(numerator.begin(), numerator.end(), 0.0);
+      for (int j = 0; j < n_variants; ++j) numerator[category[j]] += UiZij[j];
       for (int g = 0; g < n_categories; ++g) {
-        double numerator = 0.0;
-        for (int j = 0; j < n_variants; ++j) {
-          if (category[j] == g) numerator += UiZij[j];
-        }
-        if (numerator <= 0.0) {
+        if (numerator[g] <= 0.0) {
           eta[g] = 0.0;
         } else {
           double denominator = 0.0;
           for (int i = 0; i < n_genes; ++i) {
             denominator += counts[i * n_categories + g] * EUi[i];
           }
-          eta[g] = numerator / denominator;
+          eta[g] = numerator[g] / denominator;
           eta[g] = std::min(eta[g], 1.0 - 1e-15);
         }
       }

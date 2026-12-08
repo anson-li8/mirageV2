@@ -130,15 +130,14 @@ mirage <- function(data, n1, n2, gamma = 3, sigma = 2,
                            lower.tail = FALSE)
   }
 
-  # Category-level LRT (df = 1 each)
+  # Category-level LRT (df = 1 each). A gene with no variants in category g
+  # adds log(1) = 0, so only genes that have such variants are summed.
   cate_pvalue <- rep(NA_real_, n_categories)
   if (estimate.eta) {
     cate_pvalue <- vapply(seq_len(n_categories), function(g) {
-      gene_log_bf_g <- vapply(seq_len(n_genes), function(i) {
-        idx <- which(gene_index == i & dat$category == g)
-        if (length(idx) == 0) return(0)
-        sum(log_mixture_bf(log_var_bf[idx], eta[g]))
-      }, numeric(1))
+      in_g <- dat$category == g
+      gene_log_bf_g <- rowsum(log_mixture_bf(log_var_bf[in_g], eta[g]),
+                              gene_index[in_g])
       log_lkhd_g <- vapply(gene_log_bf_g, function(lb) {
         log_sum_exp(log(1 - delta), log(delta) + lb)
       }, numeric(1))
@@ -148,9 +147,10 @@ mirage <- function(data, n1, n2, gamma = 3, sigma = 2,
   }
 
   # Per-gene variant tables
+  variants_by_gene <- split(seq_len(nrow(dat)), gene_index)
   bf_all <- vector("list", n_genes)
   for (i in seq_len(n_genes)) {
-    idx <- which(gene_index == i)
+    idx <- variants_by_gene[[i]]
     bf_all[[i]] <- data.frame(
       ID = dat$ID[idx],
       Gene = dat$Gene[idx],

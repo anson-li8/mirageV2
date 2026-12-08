@@ -1,6 +1,7 @@
 #include <Rcpp.h>
 #include <cmath>
 #include <algorithm>
+#include <vector>
 
 using namespace Rcpp;
 
@@ -18,27 +19,47 @@ inline double log_integrand(double aa, int x, int T, double N1, double N0,
 
 double compute_log_integral(int x, int T, double N1, double N0,
                             double shape, double scale) {
-  double a = (shape < 1.0) ? 1e-8 : 0.0;
-  double b = 100.0;  // Original mirage limit
-
-  // Composite Simpson's rule with fine grid
+  double lower = (shape < 1.0) ? 1e-8 : 0.0;
+  double upper = 100.0;  // Original mirage limit
   int n = 1000;  // Must be even
-  double h = (b - a) / n;
 
-  // Find max for log-sum-exp stability
+  // Coarse pass over [lower, upper] to find where the integrand peaks
+  double h = (upper - lower) / n;
+  std::vector<double> coarse(n + 1);
   double M = R_NegInf;
+  int peak = 0;
   for (int i = 0; i <= n; ++i) {
-    double aa = a + i * h;
-    double val = log_integrand(aa, x, T, N1, N0, shape, scale);
-    if (val > M) M = val;
+    coarse[i] = log_integrand(lower + i * h, x, T, N1, N0, shape, scale);
+    if (coarse[i] > M) {
+      M = coarse[i];
+      peak = i;
+    }
   }
   if (M == R_NegInf) return R_NegInf;
 
-  // Composite Simpson's on shifted integrand
+  // Keep the part of the range where the integrand is within exp(-50) of its
+  // peak, plus one coarse step on each side. With large counts the peak is
+  // narrower than a coarse step, so integrating the full range would miss it.
+  int lo = peak;
+  int hi = peak;
+  while (lo > 0 && coarse[lo - 1] > M - 50.0) --lo;
+  while (hi < n && coarse[hi + 1] > M - 50.0) ++hi;
+  double a = lower + std::max(lo - 1, 0) * h;
+  double b = lower + std::min(hi + 1, n) * h;
+
+  // Fine pass: composite Simpson's rule on [a, b], shifted by the largest
+  // value for log-sum-exp stability
+  h = (b - a) / n;
+  std::vector<double> fine(n + 1);
+  M = R_NegInf;
+  for (int i = 0; i <= n; ++i) {
+    fine[i] = log_integrand(a + i * h, x, T, N1, N0, shape, scale);
+    if (fine[i] > M) M = fine[i];
+  }
+
   double sum = 0.0;
   for (int i = 0; i <= n; ++i) {
-    double aa = a + i * h;
-    double val = std::exp(log_integrand(aa, x, T, N1, N0, shape, scale) - M);
+    double val = std::exp(fine[i] - M);
     if (i == 0 || i == n) {
       sum += val;
     } else if (i % 2 == 1) {
