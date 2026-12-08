@@ -152,11 +152,13 @@ alias</td>
 object:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">MIRAGE Gene-Level Analysis Result</span> <span style="color: #00BBBB;">───────────────────────────────────────────</span></span></span>
+<span><span class="co">#&gt; ── MIRAGE Gene-Level Analysis Result ───────────────────────────────────────────</span></span>
 <span><span class="co">#&gt; Number of genes analyzed: 282</span></span>
 <span><span class="co">#&gt; Number of variant categories: 5</span></span>
 <span><span class="co">#&gt; Estimated proportion of risk genes (delta): 0.9894</span></span>
+<span><span class="co">#&gt; EM converged in 5303 iterations.</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ── Category-specific risk proportions (eta) ────────────────────────────────────</span></span>
 <span><span class="co">#&gt;  category    eta.est eta.pvalue</span></span>
 <span><span class="co">#&gt;         1 0.00000000  1.0000000</span></span>
 <span><span class="co">#&gt;         2 0.09617379  0.4198757</span></span>
@@ -164,8 +166,7 @@ object:</p>
 <span><span class="co">#&gt;         4 0.00000000  1.0000000</span></span>
 <span><span class="co">#&gt;         5 0.07594901  0.2715671</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ── <span style="font-weight: bold;">Top 5 Genes by Posterior Probability</span> ──</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ── Top 5 Genes by Posterior Probability ────────────────────────────────────────</span></span>
 <span><span class="co">#&gt;    Gene       BF post.prob</span></span>
 <span><span class="co">#&gt;   MACF1 2.097147 0.9949148</span></span>
 <span><span class="co">#&gt;    UBR4 1.278714 0.9916870</span></span>
@@ -189,20 +190,21 @@ gene.</li>
 </ul>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">MIRAGE Gene-Level Summary</span> <span style="color: #00BBBB;">───────────────────────────────────────────────────</span></span></span>
+<span><span class="co">#&gt; ── MIRAGE Gene-Level Summary ───────────────────────────────────────────────────</span></span>
 <span><span class="co">#&gt; Genes analyzed: 282</span></span>
 <span><span class="co">#&gt; Variant categories: 5</span></span>
 <span><span class="co">#&gt; Delta (prop. risk genes): 0.9894 (p = 0.932)</span></span>
+<span><span class="co">#&gt; EM converged in 5303 iterations.</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ── <span style="font-weight: bold;">Eta estimates (prop. risk variants per category)</span> ──</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ── Eta estimates (prop. risk variants per category) ────────────────────────────</span></span>
 <span><span class="co">#&gt;      eta.est eta.pvalue</span></span>
 <span><span class="co">#&gt; 1 0.00000000  1.0000000</span></span>
 <span><span class="co">#&gt; 2 0.09617379  0.4198757</span></span>
 <span><span class="co">#&gt; 3 0.00000000  1.0000000</span></span>
 <span><span class="co">#&gt; 4 0.00000000  1.0000000</span></span>
 <span><span class="co">#&gt; 5 0.07594901  0.2715671</span></span>
-<span><span class="co">#&gt; ── <span style="font-weight: bold;">Top 10 genes by posterior probability</span> ──</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ── Top 10 genes by posterior probability ───────────────────────────────────────</span></span>
 <span><span class="co">#&gt;     Gene       BF post.prob</span></span>
 <span><span class="co">#&gt;    MACF1 2.097147 0.9949148</span></span>
 <span><span class="co">#&gt;     UBR4 1.278714 0.9916870</span></span>
@@ -250,13 +252,12 @@ frame:</p>
 <span><span class="co">#&gt; <span style="color: #00BB00;">✔</span> EM converged in 47 iterations</span></span>
 <span><span class="co">#&gt; <span style="color: #00BBBB;">ℹ</span> Computing LRT statistics and p-values</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">res_vs</span><span class="op">)</span></span>
-<span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; <span style="color: #00BBBB;">──</span> <span style="font-weight: bold;">MIRAGE Variant-Set Analysis Result</span> <span style="color: #00BBBB;">──────────────────────────────────────────</span></span></span>
+<span><span class="co">#&gt; ── MIRAGE Variant-Set Analysis Result ──────────────────────────────────────────</span></span>
 <span><span class="co">#&gt; Number of variants analyzed: 213</span></span>
 <span><span class="co">#&gt; Number of variant categories: 1</span></span>
+<span><span class="co">#&gt; EM converged in 47 iterations.</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; ── <span style="font-weight: bold;">Category-specific risk proportions (eta)</span> ──</span></span>
-<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; ── Category-specific risk proportions (eta) ────────────────────────────────────</span></span>
 <span><span class="co">#&gt;  category   eta.est eta.pvalue</span></span>
 <span><span class="co">#&gt;         1 0.1063957 0.05768078</span></span></code></pre></div>
 </div>

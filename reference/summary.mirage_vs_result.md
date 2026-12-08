@@ -22,3 +22,7 @@ summary(object, n_top = 10L, ...)
 - ...:
 
   Ignored.
+
+## Value
+
+`object`, invisibly.

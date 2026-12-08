@@ -127,13 +127,12 @@ toy <- data.frame(
   category = c(1L, 2L, 1L, 2L)
 )
 mirage_vs(toy, n1 = 500, n2 = 500, verbose = FALSE)
-#> 
 #> ── MIRAGE Variant-Set Analysis Result ──────────────────────────────────────────
 #> Number of variants analyzed: 4
 #> Number of variant categories: 2
+#> EM converged in 119 iterations.
 #> 
-#> ── Category-specific risk proportions (eta) ──
-#> 
+#> ── Category-specific risk proportions (eta) ────────────────────────────────────
 #>  category      eta.est eta.pvalue
 #>         1 0.0001999947  1.0000000
 #>         2 1.0000000000  0.1323021

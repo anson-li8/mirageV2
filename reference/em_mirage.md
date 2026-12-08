@@ -18,8 +18,7 @@ em_mirage(
   estimate_eta = TRUE,
   fixed_eta = NULL,
   max_iter = 10000L,
-  tol = 1e-05,
-  verbose = TRUE
+  tol = 1e-05
 )
 ```
 
@@ -76,10 +75,6 @@ em_mirage(
 - tol:
 
   Convergence tolerance.
-
-- verbose:
-
-  Logical.
 
 ## Value
 

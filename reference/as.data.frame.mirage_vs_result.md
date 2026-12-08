@@ -21,4 +21,5 @@ as.data.frame(x, ...)
 
 ## Value
 
-A data frame of variant-level results.
+A data frame of variant-level results: the columns of `full.info` and
+each variant's posterior probability (`post.prob`).

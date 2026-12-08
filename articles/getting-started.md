@@ -72,11 +72,13 @@ returns a `mirage_result` object:
 ``` r
 
 print(res)
-#> 
 #> ── MIRAGE Gene-Level Analysis Result ───────────────────────────────────────────
 #> Number of genes analyzed: 282
 #> Number of variant categories: 5
 #> Estimated proportion of risk genes (delta): 0.9894
+#> EM converged in 5303 iterations.
+#> 
+#> ── Category-specific risk proportions (eta) ────────────────────────────────────
 #>  category    eta.est eta.pvalue
 #>         1 0.00000000  1.0000000
 #>         2 0.09617379  0.4198757
@@ -84,8 +86,7 @@ print(res)
 #>         4 0.00000000  1.0000000
 #>         5 0.07594901  0.2715671
 #> 
-#> ── Top 5 Genes by Posterior Probability ──
-#> 
+#> ── Top 5 Genes by Posterior Probability ────────────────────────────────────────
 #>    Gene       BF post.prob
 #>   MACF1 2.097147 0.9949148
 #>    UBR4 1.278714 0.9916870
@@ -109,16 +110,17 @@ summary(res)
 #> Genes analyzed: 282
 #> Variant categories: 5
 #> Delta (prop. risk genes): 0.9894 (p = 0.932)
+#> EM converged in 5303 iterations.
 #> 
-#> ── Eta estimates (prop. risk variants per category) ──
-#> 
+#> ── Eta estimates (prop. risk variants per category) ────────────────────────────
 #>      eta.est eta.pvalue
 #> 1 0.00000000  1.0000000
 #> 2 0.09617379  0.4198757
 #> 3 0.00000000  1.0000000
 #> 4 0.00000000  1.0000000
 #> 5 0.07594901  0.2715671
-#> ── Top 10 genes by posterior probability ──
+#> 
+#> ── Top 10 genes by posterior probability ───────────────────────────────────────
 #>     Gene       BF post.prob
 #>    MACF1 2.097147 0.9949148
 #>     UBR4 1.278714 0.9916870
@@ -175,13 +177,12 @@ res_vs <- mirage_vs(vs_toy, n1 = 4315, n2 = 4315)
 #> ✔ EM converged in 47 iterations
 #> ℹ Computing LRT statistics and p-values
 print(res_vs)
-#> 
 #> ── MIRAGE Variant-Set Analysis Result ──────────────────────────────────────────
 #> Number of variants analyzed: 213
 #> Number of variant categories: 1
+#> EM converged in 47 iterations.
 #> 
-#> ── Category-specific risk proportions (eta) ──
-#> 
+#> ── Category-specific risk proportions (eta) ────────────────────────────────────
 #>  category   eta.est eta.pvalue
 #>         1 0.1063957 0.05768078
 ```

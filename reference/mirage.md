@@ -146,17 +146,18 @@ toy <- data.frame(
   category = c(1L, 2L, 1L, 2L)
 )
 mirage(toy, n1 = 500, n2 = 500, verbose = FALSE)
-#> 
 #> ── MIRAGE Gene-Level Analysis Result ───────────────────────────────────────────
 #> Number of genes analyzed: 2
 #> Number of variant categories: 2
 #> Estimated proportion of risk genes (delta): 1
+#> EM converged in 115 iterations.
+#> 
+#> ── Category-specific risk proportions (eta) ────────────────────────────────────
 #>  category      eta.est eta.pvalue
 #>         1 0.0001946437  1.0000000
 #>         2 1.0000000000  0.1323021
 #> 
-#> ── Top 5 Genes by Posterior Probability ──
-#> 
+#> ── Top 5 Genes by Posterior Probability ────────────────────────────────────────
 #>  Gene       BF post.prob
 #>     B 2.137230         1
 #>     A 1.452247         1

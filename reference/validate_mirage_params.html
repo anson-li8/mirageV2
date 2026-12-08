@@ -58,8 +58,74 @@
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
+    <div class="section level2">
+    <h2 id="arguments">Arguments<a class="anchor" aria-label="anchor" href="#arguments"></a></h2>
 
-  </main></div>
+
+<dl><dt id="arg-n-">n1<a class="anchor" aria-label="anchor" href="#arg-n-"></a></dt>
+<dd><p>Sample size in cases.</p></dd>
+
+
+<dt id="arg-n-">n2<a class="anchor" aria-label="anchor" href="#arg-n-"></a></dt>
+<dd><p>Sample size in controls.</p></dd>
+
+
+<dt id="arg-gamma">gamma<a class="anchor" aria-label="anchor" href="#arg-gamma"></a></dt>
+<dd><p>Prior mean of the relative-risk parameter. Scalar or length-K vector.</p></dd>
+
+
+<dt id="arg-sigma">sigma<a class="anchor" aria-label="anchor" href="#arg-sigma"></a></dt>
+<dd><p>Prior rate of the relative-risk parameter. Scalar or length-K vector.
+The Gamma prior has shape gamma * sigma and scale 1 / sigma.</p></dd>
+
+
+<dt id="arg-eta-init">eta.init<a class="anchor" aria-label="anchor" href="#arg-eta-init"></a></dt>
+<dd><p>Initial value for proportion of risk variants, strictly
+between 0 and 1.</p></dd>
+
+
+<dt id="arg-delta-init">delta.init<a class="anchor" aria-label="anchor" href="#arg-delta-init"></a></dt>
+<dd><p>Initial value for proportion of risk genes, strictly
+between 0 and 1. It is the fixed value when <code>estimate.delta = FALSE</code>.</p></dd>
+
+
+<dt id="arg-estimate-delta">estimate.delta<a class="anchor" aria-label="anchor" href="#arg-estimate-delta"></a></dt>
+<dd><p>Logical. Whether to estimate delta.</p></dd>
+
+
+<dt id="arg-estimate-eta">estimate.eta<a class="anchor" aria-label="anchor" href="#arg-estimate-eta"></a></dt>
+<dd><p>Logical. Whether to estimate eta.</p></dd>
+
+
+<dt id="arg-fixed-eta">fixed.eta<a class="anchor" aria-label="anchor" href="#arg-fixed-eta"></a></dt>
+<dd><p>Numeric vector of fixed eta values, one per category
+(required when <code>estimate.eta = FALSE</code>).</p></dd>
+
+
+<dt id="arg-max-iter">max.iter<a class="anchor" aria-label="anchor" href="#arg-max-iter"></a></dt>
+<dd><p>Maximum EM iterations.</p></dd>
+
+
+<dt id="arg-tol">tol<a class="anchor" aria-label="anchor" href="#arg-tol"></a></dt>
+<dd><p>Convergence tolerance. EM stops when the summed absolute change
+in eta (and delta, when estimated) between iterations falls below <code>tol</code>.</p></dd>
+
+
+<dt id="arg-num-categories">num_categories<a class="anchor" aria-label="anchor" href="#arg-num-categories"></a></dt>
+<dd><p>Number of variant categories (K).</p></dd>
+
+
+<dt id="arg-type">type<a class="anchor" aria-label="anchor" href="#arg-type"></a></dt>
+<dd><p>Either "gene" or "vs".</p></dd>
+
+</dl></div>
+    <div class="section level2">
+    <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
+    <p><code>TRUE</code>, invisibly. An error is raised for any invalid argument.</p>
+    </div>
+
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">
